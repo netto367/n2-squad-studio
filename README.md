@@ -4,11 +4,13 @@
 
 Aplicativo para gravar tela, câmera e áudio, organizar vídeos por aluno e compartilhar por uma página própria.
 
-## Instalar no Mac
+## Instalar pelo código
 
-Baixe **N2-Squad-Studio-macOS.zip** na [página de download](https://github.com/netto367/n2-squad-studio/releases/tag/studio). Extraia o ZIP completo e execute **Instalar N2 Squad Studio.command**. O aplicativo é instalado em `~/Applications/N2 Squad Studio.app`; atualizações preservam vídeos e configurações e guardam a cópia anterior.
+Esta entrega contém somente o código-fonte. Não há instalador pronto publicado.
 
-Requer **Mac Apple Silicon e macOS 15 ou superior**. O pacote tem assinatura de desenvolvimento e não é notarizado; o macOS pode exigir autorização de abertura. Não há versão Windows pronta: veja [estado do Windows](docs/WINDOWS.md).
+Use o [prompt de instalação](INSTALAR-COM-IA.md) com seu agente de programação para compilar no seu computador e configurar seus próprios projetos Supabase e Vercel.
+
+O aplicativo desktop é para Mac Apple Silicon/macOS 15+. Hospede apenas o backend e a página dos vídeos; o gravador roda no computador. Windows ainda exige implementação nativa: veja [estado do Windows](docs/WINDOWS.md).
 
 ## Recursos desta versão
 
@@ -39,7 +41,7 @@ Com Xcode Command Line Tools, Rust e Python 3 instalados:
 N2_SIGNING_IDENTITY="Apple Development: SEU NOME (TEAMID)" python3 package.py
 ```
 
-O código pode ser compilado com sua própria identidade de assinatura. O instalador publicado é uma build Apple Silicon; não foi validado em Intel.
+O código pode ser compilado com sua própria identidade de assinatura. A compilação Mac precisa ser validada no computador de destino.
 
 Para configurar um coordenador próprio durante a compilação, defina `N2_SETUP_BROKER` com sua origem HTTPS antes do build. Nunca inclua chaves secretas no aplicativo.
 
@@ -57,7 +59,7 @@ xcrun clang -fobjc-arc -mmacosx-version-min=15.0 native/tests/InlinePlayerTest.m
 /tmp/n2-player-test caminho/para/video-ficticio.mp4
 ```
 
-Captura, dispositivos e autorizações precisam de uma sessão gráfica de macOS. Não existe certificação de compatibilidade com todos os dispositivos. O instalador não foi testado em outro Mac.
+Captura, dispositivos e autorizações precisam de uma sessão gráfica de macOS. Não existe certificação de compatibilidade com todos os dispositivos. A instalação precisa ser conferida no computador de destino.
 
 ## Código e licença
 
