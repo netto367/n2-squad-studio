@@ -8,6 +8,7 @@ js=js[:start]+"""async function api(path='',data){
   return {title:'Ajustes para o seu próximo treino',student:'Ana Oliveira · fictícia',professional:'Rafael Costa · fictício',message:'Observe a posição dos pés e o ritmo da descida. Faça uma pausa entre as séries.',duration:12,expires:0,demo:true,media_url:'./demo.mp4',cover_url:'./demo.jpg'};
 }
 """+js[end:]
+js=js.replace("const token=location.hash.slice(1)||location.pathname.split('/')[2]||'';","const token='demo';")
 js+="\n$('consent').disabled=true;\n"
 html=html.replace('<link rel="stylesheet" href="/viewer.css">','<style>'+css+'</style>').replace('<script src="/viewer.js" defer></script>','').replace('/brand.png','../web/brand.png').replace('</body>','<script>'+js+'</script></body>')
 (root/'preview/index.html').write_text(html)

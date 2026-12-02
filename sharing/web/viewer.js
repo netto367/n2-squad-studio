@@ -17,6 +17,7 @@ function gate(title,message,unlock=false,retry=false){
 async function load({position=0,resume=false}={}){
   if(loading)return;loading=true;$('retry-video').disabled=true;$('retry-page').disabled=true;
   try{
+    if(!token){gate('Link incompleto','Abra o link completo enviado pelo profissional para assistir ao vídeo.');return;}
     metadata=await api();
     document.title=(metadata.title||'Seu vídeo')+' · N² Squad Studio';
     for(const key of ['title','student','professional','message'])$(key).textContent=metadata[key]||'';

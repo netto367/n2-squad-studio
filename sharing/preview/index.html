@@ -32,7 +32,7 @@
 </main>
 <script>'use strict';
 const $=id=>document.getElementById(id);
-const token=location.hash.slice(1)||location.pathname.split('/')[2]||'';
+const token='demo';
 const base=location.hash?'/api/view':'/api/view/'+encodeURIComponent(token);
 const video=$('video');let metadata=null,sequence=Math.floor(Math.random()*1000000000),lastProgress=0,refreshAt=0,loading=false;
 const clock=seconds=>{const value=Number.isFinite(seconds)?Math.max(0,seconds):0;return `${Math.floor(value/60).toString().padStart(2,'0')}:${Math.floor(value%60).toString().padStart(2,'0')}`;};
@@ -46,6 +46,7 @@ function gate(title,message,unlock=false,retry=false){
 async function load({position=0,resume=false}={}){
   if(loading)return;loading=true;$('retry-video').disabled=true;$('retry-page').disabled=true;
   try{
+    if(!token){gate('Link incompleto','Abra o link completo enviado pelo profissional para assistir ao vídeo.');return;}
     metadata=await api();
     document.title=(metadata.title||'Seu vídeo')+' · N² Squad Studio';
     for(const key of ['title','student','professional','message'])$(key).textContent=metadata[key]||'';

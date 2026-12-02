@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const source=await readFile(new URL('../../sharing/web/viewer.js',import.meta.url),'utf8');
 const html=await readFile(new URL('../../sharing/web/index.html',import.meta.url),'utf8');
 const metadata={title:'Treino <seguro>',student:'Ana',professional:'Profissional Teste',message:'Orientação',duration:120,expires:2000000000,media_url:'https://storage.example/video?signature=ficticia',cover_url:'https://storage.example/cover'};
-async function page({hash='#share-fixture',fetcher=async()=>Response.json(metadata)}={}){
+async function page({hash='#share-fixture',pathname='/watch/local-fixture',fetcher=async()=>Response.json(metadata)}={}){
  const calls=[],elements=new Map();
  class Element{
   constructor(){this.hidden=false;this.textContent='';this.value='';this.disabled=false;this.checked=false;this.paused=true;this.currentTime=0;this.duration=120;this.listeners=new Map();}
@@ -17,7 +17,7 @@ async function page({hash='#share-fixture',fetcher=async()=>Response.json(metada
  }
  for(const match of html.matchAll(/id="([^"]+)"/g))elements.set(match[1],new Element());
  elements.get('speed').value='1';elements.get('content').hidden=true;
- const context=vm.createContext({document:{getElementById:id=>{assert.ok(elements.has(id),`Missing element ${id}`);return elements.get(id);},visibilityState:'visible',title:''},location:{hash,pathname:'/watch/local-fixture'},fetch:async(url,options)=>{calls.push({url,options});return fetcher(url,options);},AbortController,setTimeout,clearTimeout,Date,Number,Math,Error,encodeURIComponent,console});
+ const context=vm.createContext({document:{getElementById:id=>{assert.ok(elements.has(id),`Missing element ${id}`);return elements.get(id);},visibilityState:'visible',title:''},location:{hash,pathname},fetch:async(url,options)=>{calls.push({url,options});return fetcher(url,options);},AbortController,setTimeout,clearTimeout,Date,Number,Math,Error,encodeURIComponent,console});
  vm.runInContext(source,context);await new Promise(resolve=>setImmediate(resolve));
  return {elements,calls,video:elements.get('video')};
 }
@@ -56,3 +56,5 @@ test('media renewal keeps position and playback rate; telemetry remains opt-in',
 test('fullscreen falls back to the iPhone native media API',async()=>{
  const {elements,video}=await page();let entered=false;video.webkitEnterFullscreen=()=>{entered=true;};await elements.get('fullscreen').fire('click');assert.equal(entered,true);
 });
+
+test('incomplete link explains missing access without a network request',async()=>{const {elements,calls}=await page({hash:'',pathname:'/watch'});assert.equal(calls.length,0);assert.equal(elements.get('gate-title').textContent,'Link incompleto');assert.equal(elements.get('content').hidden,true);});
