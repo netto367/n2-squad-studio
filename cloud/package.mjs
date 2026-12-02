@@ -10,16 +10,7 @@ for(const provider of ['netlify','vercel']){
   const publicDir=path.join(out,'public');await mkdir(publicDir,{recursive:true});
   for(const file of ['api.mjs','connection.mjs','setup.mjs','deployment-artifacts.mjs','store.mjs','security.mjs','providers.mjs','oauth.mjs','provision.mjs','integrations.mjs','bootstrap.mjs','migration.mjs','package.json'])await copyFile(path.join(root,file),path.join(out,file));
   for(const file of ['index.html','viewer.css','viewer.js','brand.png'])await copyFile(path.join(root,'../sharing/web',file),path.join(publicDir,file));
-  let html=await readFile(path.join(publicDir,'index.html'),'utf8');html=html.replace(/<div class="local-note">.*?<\/div>/,'');await writeFile(path.join(publicDir,'index.html'),html);
-  let js=await readFile(path.join(publicDir,'viewer.js'),'utf8');
-  js=js.replace('sequence=0,','sequence=Math.floor(Math.random()*1000000000),');
-  js=js.replace("const token=location.pathname.split('/')[2];","const token=location.hash.slice(1);").replace("const base='/api/view/'+encodeURIComponent(token);","const base='/api/view';");
-  js=js.replace("headers:data?{'Content-Type':'application/json'}:{}","headers:{'X-Share-Token':token,...(data?{'Content-Type':'application/json'}:{})}");
-  js=js.replace("video.poster=base+'/cover';video.src=base+'/video';","video.poster=metadata.cover_url;video.src=metadata.media_url;");
-  js=js.replace("const updated=await api();renderComments(updated.comments);","const updated=await api();renderComments(updated.comments);");
-  // Renew authorization after a signed URL expires; preserve viewing position.
-  js=js.replace("await load();});\n$('stamp')","const position=video.currentTime||0;await load();video.addEventListener('loadedmetadata',()=>{video.currentTime=position;},{once:true});});\n$('stamp')");
-  await writeFile(path.join(publicDir,'viewer.js'),js);await cp(path.join(root,'web'),publicDir,{recursive:true});
+  await cp(path.join(root,'web'),publicDir,{recursive:true});
   if(provider==='netlify'){
     await cp(path.join(root,'netlify'),path.join(out,'netlify'),{recursive:true});await copyFile(path.join(root,'netlify.toml'),path.join(out,'netlify.toml'));
     // Function source lives two directories below the packaged root.
