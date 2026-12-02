@@ -6,7 +6,7 @@ Aplicativo para gravar tela, câmera e áudio, organizar vídeos por aluno e com
 
 ## Instalar no Mac
 
-Baixe **N2-Squad-Studio-macOS.zip** na [versão 0.12.8](https://github.com/netto367/n2-squad-studio/releases/tag/v0.12.8). Extraia o ZIP completo e execute **Instalar N2 Squad Studio.command**. O aplicativo é instalado em `~/Applications/N2 Squad Studio.app`; atualizações preservam vídeos e configurações e guardam a cópia anterior.
+Baixe **N2-Squad-Studio-macOS.zip** na [página de download](https://github.com/netto367/n2-squad-studio/releases/tag/studio). Extraia o ZIP completo e execute **Instalar N2 Squad Studio.command**. O aplicativo é instalado em `~/Applications/N2 Squad Studio.app`; atualizações preservam vídeos e configurações e guardam a cópia anterior.
 
 Requer **Mac Apple Silicon e macOS 15 ou superior**. O pacote tem assinatura de desenvolvimento e não é notarizado; o macOS pode exigir autorização de abertura. Não há versão Windows pronta: veja [estado do Windows](docs/WINDOWS.md).
 
@@ -61,6 +61,6 @@ Captura, dispositivos e autorizações precisam de uma sessão gráfica de macOS
 
 ## Código e licença
 
-A entrega está na branch [`release/0.12.8`](https://github.com/netto367/n2-squad-studio/tree/release/0.12.8), com PR para `main`. O merge depende da revisão do mantenedor.
+O [código-fonte desta entrega](https://github.com/netto367/n2-squad-studio/tree/studio) está público, com PR para `main`. O merge depende da revisão do mantenedor.
 
 O código original é disponibilizado sob MIT. As marcas, nomes e imagens de identidade do N² Squad Studio não são licenciados para uso como identidade de outros produtos. Licenças das dependências estão em `licenses/`.
