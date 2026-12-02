@@ -24,9 +24,11 @@ O aplicativo desktop é para Mac Apple Silicon/macOS 15+. Hospede apenas o backe
 
 Vídeos são gravados em `~/Movies/N2 Studio/<aluno>/<pasta>/`. Editar gera outra versão e preserva o original. Excluir localmente não revoga links publicados.
 
+A página compartilhada destaca o vídeo e a orientação do profissional, com reprodução inline, velocidade e tela cheia. O formulário de comentários foi removido. A prévia local usa dados fictícios.
+
 ## Nuvem e privacidade
 
-**Este repositório e o instalador não incluem contas, banco, vídeos, sessões, chaves ou configurações de hospedagem do autor.** Cada instalação usa os recursos do seu dono.
+**Este repositório não inclui contas, banco, vídeos, sessões, chaves ou configurações de hospedagem do autor.** Cada instalação usa os recursos do seu dono.
 
 A gravação funciona localmente. Para compartilhar pela internet, configure seu backend e seu projeto Supabase e Vercel. O coordenador de configuração vem vazio no pacote público; não existe um serviço compartilhado pré-configurado. A autorização automática depende de registrar as integrações OAuth nos provedores. A hospedagem pode ter custos conforme o plano contratado por cada pessoa.
 
