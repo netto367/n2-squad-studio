@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>N2 Capture</string>
+<key>CFBundleDisplayName</key><string>N² Squad Capture</string>
+<key>CFBundleIdentifier</key><string>app.n2squad.studio.capture</string>
+<key>CFBundleExecutable</key><string>n2-capture</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>LSMinimumSystemVersion</key><string>15.0</string>
+<key>NSScreenCaptureUsageDescription</key><string>A tela e o áudio dos aplicativos entram somente no vídeo de feedback que você escolheu gravar.</string>
+<key>NSCameraUseContinuityCameraDeviceType</key><true/>
+<key>NSCameraUsageDescription</key><string>A câmera aparece no vídeo de feedback que você escolheu gravar.</string>
+<key>NSMicrophoneUsageDescription</key><string>O microfone registra sua explicação durante o feedback.</string>
+</dict></plist>
