@@ -30,7 +30,7 @@ A página compartilhada destaca o vídeo e a orientação do profissional, com r
 
 **Este repositório não inclui contas, banco, vídeos, sessões, chaves ou configurações de hospedagem do autor.** Cada instalação usa os recursos do seu dono.
 
-A gravação funciona localmente. Para compartilhar pela internet, configure seu backend e seu projeto Supabase e Vercel. O coordenador de configuração vem vazio no pacote público; não existe um serviço compartilhado pré-configurado. A autorização automática depende de registrar as integrações OAuth nos provedores. A hospedagem pode ter custos conforme o plano contratado por cada pessoa.
+A gravação funciona localmente. Para compartilhar pela internet, configure seu backend e seu projeto Supabase e Vercel. O coordenador de configuração vem vazio no pacote público; não existe um serviço compartilhado pré-configurado. O agente configura seus recursos e autoriza cada Mac fora da interface; o app mostra apenas o estado da sincronização. A hospedagem pode ter custos conforme o plano contratado por cada pessoa.
 
 Exemplos de variáveis ficam em `cloud/backend.env.example`. Segredos permanecem no servidor e as sessões do Mac usam o Keychain. Veja [configuração da nuvem](docs/NUVEM.md) e [isolamento](docs/ISOLAMENTO.md). A integração Netlify não está pronta para o fluxo automático desta versão.
 

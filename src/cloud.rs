@@ -56,10 +56,10 @@ pub fn media_request(data:Value)->Result<Value,String>{
     let value:Value=String::from_utf8_lossy(&out.stdout).lines().last().and_then(|l|serde_json::from_str(l).ok()).ok_or("O helper nativo não respondeu.")?;
     if !out.status.success(){return Err(value["detail"].as_str().unwrap_or("Falha na operação nativa.").into())}Ok(value)
 }
-pub struct CloudUI {pub config:Config,pub result:Value,pub running:bool,job:Option<Receiver<Value>>,step:usize,error:Option<String>,videos:u32,mb:u32,plays:u32,consent:bool,pub recovered:Option<Value>,pub downloaded:Option<Value>,last_action:String,pair_started:Option<Instant>,poll_at:Option<Instant>,test_due:bool,test_failed:bool,sync_due:bool,sync_attempted:bool,sync_failed:bool,sync_catalog:Value,sync:SyncTracker,broker:String,reconnect_origin:String,setup_flow:bool}
+pub struct CloudUI {pub config:Config,pub result:Value,pub running:bool,job:Option<Receiver<Value>>,step:usize,error:Option<String>,pub recovered:Option<Value>,pub downloaded:Option<Value>,last_action:String,pair_started:Option<Instant>,poll_at:Option<Instant>,test_due:bool,test_failed:bool,sync_due:bool,sync_attempted:bool,sync_failed:bool,sync_catalog:Value,sync:SyncTracker,broker:String,setup_flow:bool}
 const SETUP_BROKER:&str=match option_env!("N2_SETUP_BROKER"){Some(value)=>value,None=>""};
 impl CloudUI {
-    pub fn new(root:&Path)->Self {let(config,error)=match Config::load(root){Ok(c)=>(c,None),Err(e)=>(Config::default(),Some(e))};let step=if config.available(){2}else if config.origin.is_empty(){0}else{1};let sync_due=config.available();let reconnect_origin=config.origin.clone();Self{config,result:json!({}),running:false,job:None,step,error,videos:100,mb:100,plays:10,consent:false,recovered:None,downloaded:None,last_action:String::new(),pair_started:None,poll_at:None,test_due:false,test_failed:false,sync_due,sync_attempted:false,sync_failed:false,sync_catalog:json!({}),sync:SyncTracker::default(),broker:SETUP_BROKER.into(),reconnect_origin,setup_flow:false}}
+    pub fn new(root:&Path)->Self {let(config,error)=match Config::load(root){Ok(c)=>(c,None),Err(e)=>(Config::default(),Some(e))};let step=if config.available(){2}else if config.origin.is_empty(){0}else{1};let sync_due=config.available();Self{config,result:json!({}),running:false,job:None,step,error,recovered:None,downloaded:None,last_action:String::new(),pair_started:None,poll_at:None,test_due:false,test_failed:false,sync_due,sync_attempted:false,sync_failed:false,sync_catalog:json!({}),sync:SyncTracker::default(),broker:SETUP_BROKER.into(),setup_flow:false}}
     pub fn start(&mut self,mut data:Value,root:&Path,ctx:&Context){
         if self.running{return}self.last_action=data["action"].as_str().unwrap_or("").into();if self.last_action=="setup_start"||self.last_action=="login_start"{self.pair_started=None;self.poll_at=None;self.test_due=false;self.test_failed=false;self.sync_due=false;self.sync_attempted=false;self.sync_failed=false;}if self.last_action=="setup_start"{self.setup_flow=true;}if self.last_action=="login_start"{self.setup_flow=false;}self.running=true;self.result=json!({"state":"working","detail":"Processando…"});let origin=if self.last_action.starts_with("setup_"){self.broker.trim().trim_end_matches('/')}else{self.config.origin.trim().trim_end_matches('/')};data["origin"]=json!(origin);if self.last_action.starts_with("setup_"){data["broker"]=json!(origin);}data["root"]=json!(root.join("cloud"));
         let(tx,rx)=mpsc::channel();self.job=Some(rx);let ctx=ctx.clone();std::thread::spawn(move||{
@@ -103,38 +103,16 @@ impl CloudUI {
     pub fn ui(&mut self,ui:&mut Ui,ctx:&Context,root:&Path,_lib:&Library,_settings:&Settings){
         Frame::new().fill(crate::CARD).stroke(Stroke::new(1.0_f32,crate::LINE)).corner_radius(10.).inner_margin(18.).show(ui,|ui|{
             ui.set_width(ui.available_width());
-            ui.horizontal(|ui|{ui.label(RichText::new("Conectar minhas contas").size(16.).strong());crate::pill(ui,if self.config.available(){"Conexão verificada"}else{"Não conectada"},crate::MUTED);});
-            crate::small(ui,"Autorize pelo provedor. O catálogo e as configurações sincronizam após a verificação; vídeos ficam neste Mac.");ui.add_space(14.);
-            ui.horizontal(|ui|{for (i,name) in ["Endereço","Autorizar","Sincronizar"].iter().enumerate(){crate::pill(ui,&format!("{}  {name}",i+1),if self.step.min(2)==i{crate::PURPLE}else{crate::MUTED});}});ui.add_space(16.);
-            ui.add_enabled_ui(!self.running&&self.error.is_none(),|ui|{match self.step {
-                0=>{
-                    ui.label(RichText::new("Configure suas contas e seu Studio").strong());
-                    crate::small(ui,"O coordenador só prepara a instalação. Banco, hospedagem, domínio e dados ficam nas suas contas.");
-                    ui.label("Coordenador de configuração");
-                    ui.add(TextEdit::singleline(&mut self.broker).hint_text("https://seu-coordenador.exemplo").desired_width(f32::INFINITY));
-                    if ui.add_enabled(self.broker.starts_with("https://")&&self.broker.len()>10,Button::new("Configurar minha nuvem")).clicked(){self.step=1;self.start(json!({"action":"setup_start"}),root,ctx);}
-                    ui.collapsing("Já tenho uma instalação",|ui|{
-                        ui.add(TextEdit::singleline(&mut self.reconnect_origin).hint_text("https://meu-studio.com").desired_width(f32::INFINITY));
-                        let valid=self.reconnect_origin.starts_with("https://")&&self.reconnect_origin.len()>10;
-                        if ui.add_enabled(valid,Button::new("Conectar instalação existente")).clicked(){self.config.origin=self.reconnect_origin.trim().trim_end_matches('/').into();self.config.verified=false;self.config.owner.clear();match self.config.save(root){Ok(())=>{self.step=1;self.start(json!({"action":"login_start"}),root,ctx)},Err(e)=>self.error=Some(e)}}
-                    });
-                },
-                1=>{
-                    ui.label(RichText::new(if self.config.origin.is_empty(){"Configure suas contas"}else{"Autorize neste Studio"}).strong());crate::small(ui,"Continue no navegador. A configuração conclui a conexão e sincroniza metadados automaticamente.");
-                    let pending=self.result["state"]=="login_pending";
-                    if !pending&&self.config.origin.is_empty()&&ui.button("Tentar configuração novamente").clicked(){self.pair_started=None;self.poll_at=None;self.start(json!({"action":"setup_start"}),root,ctx);}
-                    if !pending&&!self.config.origin.is_empty()&&ui.button("Autorizar neste Studio").clicked(){self.pair_started=None;self.poll_at=None;self.start(json!({"action":"login_start"}),root,ctx);}
-                    if pending{ui.spinner();ui.label("Aguardando a autorização…");ctx.request_repaint_after(Duration::from_secs(1));}
-                    if ui.small_button("Voltar").clicked(){self.step=0;}
-                },
-                _=>{
-                    ui.label(RichText::new("Contas conectadas").strong());crate::small(ui,"A conexão é verificada e os metadados sincronizados automaticamente. Vídeos não são enviados.");
-                    if self.result["state"]=="synced"{crate::small(ui,"Catálogo e configurações sincronizados neste Mac.");}
-                    if self.test_failed&&ui.button("Tentar verificar novamente").clicked(){self.test_due=true;self.test_failed=false;}
-                    if self.sync_failed&&ui.button("Tentar sincronizar novamente").clicked(){self.sync.retry();self.sync_due=true;self.sync_attempted=false;self.sync_failed=false;}
-                    if ui.small_button("Voltar").clicked(){self.step=1;}
-                }
-            }});
+            ui.horizontal(|ui|{ui.label(RichText::new("Sincronização").size(16.).strong());crate::pill(ui,if self.config.available(){"Conectada"}else{"Não configurada"},crate::MUTED);});
+            ui.add_space(10.);
+            if self.config.available(){
+                crate::small(ui,"Catálogo e configurações sincronizam com sua instalação. Os vídeos originais permanecem neste computador.");
+                if self.test_failed&&ui.button("Verificar conexão").clicked(){self.test_due=true;self.test_failed=false;}
+                if self.sync_failed&&ui.button("Tentar sincronizar novamente").clicked(){self.sync.retry();self.sync_due=true;self.sync_attempted=false;self.sync_failed=false;}
+            }else{
+                crate::small(ui,"Configure com o agente que instalou o aplicativo. Para usar outro Mac, peça para sincronizar sua instalação existente.");
+                ui.hyperlink_to("Abrir instruções de instalação","https://github.com/netto367/n2-squad-studio/blob/studio/INSTALAR-COM-IA.md");
+            }
             if self.running{ui.spinner();ctx.request_repaint_after(std::time::Duration::from_millis(100));}
             if let Some(text)=self.result["detail"].as_str(){
                 let state=self.result["state"].as_str().unwrap_or("");
@@ -144,19 +122,9 @@ impl CloudUI {
             if self.error.is_some(){ui.colored_label(crate::PURPLE,"As preferências de nuvem precisam de revisão.");}
         });
         ui.add_space(8.);
-        ui.collapsing("Ajuda e diagnóstico",|ui|{
-            crate::small(ui,"A conexão depende de um serviço já configurado. Este assistente não cria nem publica projetos.");
+        ui.collapsing("Detalhes da conexão",|ui|{
+            if !self.config.origin.is_empty(){ui.label(&self.config.origin);}
             if let Some(text)=self.result["detail"].as_str(){ui.label(text);}if let Some(error)=&self.error{ui.label(error);}
-            ui.label("Supabase mantém os vídeos privados. Netlify ou Vercel hospeda sua página. OAuth, tabelas, buckets, RLS e API são configurados no serviço.");
-            ui.horizontal(|ui|{ui.radio_value(&mut self.config.provider,"netlify".into(),"Netlify");ui.radio_value(&mut self.config.provider,"vercel".into(),"Vercel");});
-            ui.label("Projeto Supabase");ui.text_edit_singleline(&mut self.config.project);
-            ui.horizontal(|ui|{ui.label("Vídeos previstos");ui.add(DragValue::new(&mut self.videos).range(1..=100000));ui.label("MB por vídeo");ui.add(DragValue::new(&mut self.mb).range(1..=10000));});
-            ui.horizontal(|ui|{ui.label("Reproduções por mês");ui.add(DragValue::new(&mut self.plays).range(0..=100000));});
-            let storage=self.videos as f64*self.mb as f64/1000.;ui.label(format!("{storage:.1} GB de arquivos · {:.1} GB de tráfego estimado",storage*self.plays as f64));
-            ui.hyperlink_to("Consultar planos Supabase","https://supabase.com/pricing");
-            ui.checkbox(&mut self.consent,"Salvar somente o plano neste Mac");
-            if ui.add_enabled(self.consent,Button::new("Salvar plano local")).clicked(){self.config.prepared=true;if let Err(e)=self.config.save(root){self.error=Some(e)}}
-            if ui.button("Verificar transporte local com dados fictícios").clicked(){self.start(json!({"action":"local_test"}),root,ctx)}
         });
         if self.config.available() {ui.add_space(14.);
         ui.add_enabled_ui(self.config.available()&&!self.running,|ui|{if ui.button("Recuperar catálogo de outra instalação").clicked(){self.start(json!({"action":"recover"}),root,ctx)}});
