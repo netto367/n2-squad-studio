@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fafafa"><title>Seu vídeo · N² Squad Studio</title>
+<link rel="stylesheet" href="/viewer.css"><script src="/viewer.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="brand"><img src="/brand.png" alt="" width="48" height="48"><span>N² Squad <strong>Studio</strong></span></div><span class="access">Vídeo privado</span></header>
+<main>
+<section id="gate" class="gate" aria-labelledby="gate-title">
+<div class="state-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+<h1 id="gate-title">Carregando vídeo</h1><p id="gate-message" role="status" aria-live="polite">Aguarde um instante.</p>
+<form id="unlock" hidden><label for="password">Senha do vídeo</label><input id="password" type="password" autocomplete="current-password" required maxlength="128"><button id="unlock-button" type="submit">Abrir vídeo</button></form>
+<button id="retry-page" class="secondary" type="button" hidden>Tentar novamente</button>
+</section>
+<div id="content" hidden>
+<div class="video-heading"><p class="recipient">Para <span id="student"></span><span id="demo" class="demo" hidden>Demonstração</span></p><h1 id="title"></h1></div>
+<section class="watch" aria-label="Reprodução do vídeo">
+<div id="video-wrap" class="video-wrap"><video id="video" controls playsinline preload="metadata" controlslist="nodownload" aria-label="Vídeo de acompanhamento"></video><div id="caption-overlay" class="caption-overlay" data-theme="black" aria-hidden="true" hidden><span id="caption-text"></span></div></div>
+<div class="player-tools"><span id="duration" aria-live="off"></span><div class="player-actions"><div class="caption-control" id="caption-control"><label for="captions">Legendas</label><select id="captions" aria-label="Legendas"><option value="black">Português · preta</option><option value="blue">Português · azul</option><option value="white">Português · branca</option><option value="off">Desativadas</option></select></div><span id="captions-status" role="status" aria-live="polite" hidden></span><label for="speed" class="sr-only">Velocidade de reprodução</label><select id="speed" aria-label="Velocidade de reprodução"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select><button id="fullscreen" class="secondary" type="button"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg>Tela cheia</button></div></div>
+<div id="player-error" class="player-error" role="status" hidden><p id="player-error-message">Não foi possível carregar o vídeo.</p><button id="retry-video" class="secondary" type="button">Tentar novamente</button></div>
+</section>
+<section class="details" aria-label="Orientações do profissional"><h2>Orientações</h2><div class="author"><span class="avatar" id="initials" aria-hidden="true">N²</span><p><strong id="professional"></strong><span>Seu profissional</span></p></div><p id="message" class="message"></p></section>
+<footer><span id="expiry"></span><details class="privacy"><summary>Privacidade</summary><p>Quem tem este link pode acessar o vídeo. As estatísticas abaixo são opcionais e não identificam você.</p><label class="consent"><input type="checkbox" id="consent">Permitir estatísticas de reprodução por até 30 dias</label><p id="tracking-status" role="status" aria-live="polite"></p></details></footer>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,28 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+[functions]
+  node_bundler = "esbuild"
+[[redirects]]
+  from = "/watch"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/connect"
+  to = "/connect.html"
+  status = 200
+[[redirects]]
+  from = "/oauth-netlify"
+  to = "/oauth-netlify.html"
+  status = 200
+[[redirects]]
+  from = "/setup"
+  to = "/setup.html"
+  status = 200
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.supabase.co; media-src https://*.supabase.co; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fafafa"><title>Seu vídeo · N² Squad Studio</title>
+<style>:root{color-scheme:light;--ink:#1c1c1e;--secondary:#45454b;--muted:#65656c;--line:#e1e1e4;--accent:#912b42;--bg:#fafafa;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,input,select{font:inherit}
+button,select,input,summary{-webkit-tap-highlight-color:transparent}
+button,select{min-height:44px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;background:var(--accent);color:white;border:1px solid transparent;border-radius:8px;font-weight:600;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+button:hover{background:#772238}button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.secondary{background:var(--white);border-color:var(--line);color:var(--ink);font-size:14px;font-weight:500}.secondary:hover{background:#f4f4f5}
+button svg{width:20px;height:20px;flex-shrink:0}
+.site-header{max-width:1280px;margin:auto;padding:24px 32px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:600}.brand strong{font-weight:400;color:var(--muted)}.brand img{object-fit:contain;width:40px;height:40px;flex-shrink:0}.access{font-size:12px;color:var(--muted);white-space:nowrap}
+main{max-width:1280px;margin:auto;padding:40px 32px 48px}
+#content{display:grid;grid-template-columns:minmax(0,1fr) 256px;column-gap:32px;align-items:start}
+.video-heading{grid-column:1/-1;margin-bottom:24px}.recipient{overflow-wrap:anywhere;margin:0 0 8px;color:var(--muted);font-size:14px}.recipient span{color:var(--ink)}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.6px;font-weight:600;margin:0;overflow-wrap:anywhere}
+.demo{display:inline-block;margin-left:12px;padding:2px 8px;border-radius:4px;background:#ededee;font-size:12px;vertical-align:middle}
+.watch{min-width:0}.video-wrap{position:relative;aspect-ratio:16/9;background:#101012;border:1px solid #202024;border-radius:12px;overflow:hidden;isolation:isolate}video{display:block;width:100%;height:100%;object-fit:contain}.caption-overlay{position:absolute;z-index:2;left:50%;bottom:clamp(42px,10%,72px);transform:translateX(-50%);width:max-content;max-width:90%;padding:8px 12px;border-radius:6px;text-align:center;font-size:clamp(14px,2.4vw,24px);line-height:1.35;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none}.caption-overlay[data-theme="black"]{color:#fff;background:rgba(0,0,0,.9)}.caption-overlay[data-theme="blue"]{color:#fff;background:rgba(20,76,170,.95)}.caption-overlay[data-theme="white"]{color:#111;background:rgba(255,255,255,.96)}
+.player-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;font-size:13px;color:var(--muted)}#duration{font-variant-numeric:tabular-nums;white-space:nowrap}.player-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+select{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);font-size:16px;cursor:pointer}.caption-control{display:flex;align-items:center;gap:8px}.caption-control label{font-size:12px;color:var(--muted)}video[data-caption-theme="black"]::cue{color:#fff;background:rgba(0,0,0,.9)}video[data-caption-theme="blue"]::cue{color:#fff;background:rgba(20,76,170,.95)}video[data-caption-theme="white"]::cue{color:#111;background:rgba(255,255,255,.96)}
+.details{min-width:0;border-left:1px solid var(--line);padding:4px 0 24px 24px}.details h2{font-size:14px;font-weight:600;margin:0 0 24px}.author{display:flex;align-items:center;gap:12px}.avatar{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#f4e8eb;color:var(--accent);font-size:13px;font-weight:600;flex-shrink:0}.author p{margin:0;min-width:0}.author strong{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}.author p>span{display:block;color:var(--muted);font-size:12px;margin-top:4px}.message{margin:24px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--secondary);line-height:1.75;font-size:15px}.message:empty{display:none}
+footer{grid-column:1/-1;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:24px;color:var(--muted);font-size:12px}.privacy{max-width:380px}.privacy summary{cursor:pointer;min-height:44px;text-align:right;display:list-item;padding:8px 0}.privacy p{margin:8px 0}.consent{min-height:44px;display:flex;align-items:flex-start;gap:12px;line-height:1.5}.consent input{width:20px;height:20px;flex-shrink:0;accent-color:var(--accent);margin:0}
+.gate{max-width:440px;margin:8vh auto 0;padding:32px;background:var(--white);border:1px solid var(--line);border-radius:16px}.state-icon{width:48px;height:48px;border-radius:12px;background:#f4e8eb;color:var(--accent);padding:12px;margin-bottom:24px}.state-icon svg{width:24px;height:24px}.gate h1{font-size:24px}.gate p{color:var(--muted);font-size:15px;overflow-wrap:anywhere}.gate form{margin-top:24px}.gate label{display:block;font-size:14px;font-weight:500;margin-bottom:8px}.gate input{width:100%;min-height:48px;font-size:16px;background:var(--white);border:1px solid #bdbdc4;border-radius:8px;padding:12px;margin-bottom:12px}.gate form button{width:100%;min-height:48px}
+.player-error{margin:0 0 24px;padding:16px;border:1px solid var(--line);background:var(--white);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px}.player-error p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){#content{grid-template-columns:minmax(0,1fr)}.details{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}.details h2{margin-bottom:16px}.message{max-width:720px;margin-top:16px}}
+@media(max-width:600px){.site-header{padding:16px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left));gap:8px}.brand{font-size:14px;gap:8px}.brand img{width:36px;height:36px}.access{font-size:11px}main{padding:24px max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}.video-heading{margin-bottom:20px}h1{font-size:26px;letter-spacing:-.4px}.video-wrap{border-radius:8px}.player-tools{padding:12px 0 20px;gap:8px}.player-actions{gap:8px}.player-actions button{padding:8px;font-size:13px}.player-actions select{padding:8px}.caption-control{gap:4px}.caption-control label{font-size:11px}.gate{margin:24px 0 0;padding:24px}footer{flex-wrap:wrap;gap:8px}.privacy{width:100%;max-width:none}.privacy summary{text-align:left}.player-error{align-items:flex-start;flex-direction:column}.recipient{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="brand"><img src="../web/brand.png" alt="" width="48" height="48"><span>N² Squad <strong>Studio</strong></span></div><span class="access">Vídeo privado</span></header>
+<main>
+<section id="gate" class="gate" aria-labelledby="gate-title">
+<div class="state-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+<h1 id="gate-title">Carregando vídeo</h1><p id="gate-message" role="status" aria-live="polite">Aguarde um instante.</p>
+<form id="unlock" hidden><label for="password">Senha do vídeo</label><input id="password" type="password" autocomplete="current-password" required maxlength="128"><button id="unlock-button" type="submit">Abrir vídeo</button></form>
+<button id="retry-page" class="secondary" type="button" hidden>Tentar novamente</button>
+</section>
+<div id="content" hidden>
+<div class="video-heading"><p class="recipient">Para <span id="student"></span><span id="demo" class="demo" hidden>Demonstração</span></p><h1 id="title"></h1></div>
+<section class="watch" aria-label="Reprodução do vídeo">
+<div id="video-wrap" class="video-wrap"><video id="video" controls playsinline preload="metadata" controlslist="nodownload" aria-label="Vídeo de acompanhamento"></video><div id="caption-overlay" class="caption-overlay" data-theme="black" aria-hidden="true" hidden><span id="caption-text"></span></div></div>
+<div class="player-tools"><span id="duration" aria-live="off"></span><div class="player-actions"><div class="caption-control" id="caption-control"><label for="captions">Legendas</label><select id="captions" aria-label="Legendas"><option value="black">Português · preta</option><option value="blue">Português · azul</option><option value="white">Português · branca</option><option value="off">Desativadas</option></select></div><span id="captions-status" role="status" aria-live="polite" hidden></span><label for="speed" class="sr-only">Velocidade de reprodução</label><select id="speed" aria-label="Velocidade de reprodução"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select><button id="fullscreen" class="secondary" type="button"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg>Tela cheia</button></div></div>
+<div id="player-error" class="player-error" role="status" hidden><p id="player-error-message">Não foi possível carregar o vídeo.</p><button id="retry-video" class="secondary" type="button">Tentar novamente</button></div>
+</section>
+<section class="details" aria-label="Orientações do profissional"><h2>Orientações</h2><div class="author"><span class="avatar" id="initials" aria-hidden="true">N²</span><p><strong id="professional"></strong><span>Seu profissional</span></p></div><p id="message" class="message"></p></section>
+<footer><span id="expiry"></span><details class="privacy"><summary>Privacidade</summary><p>Quem tem este link pode acessar o vídeo. As estatísticas abaixo são opcionais e não identificam você.</p><label class="consent"><input type="checkbox" id="consent">Permitir estatísticas de reprodução por até 30 dias</label><p id="tracking-status" role="status" aria-live="polite"></p></details></footer>
+</div>
+</main>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const token='demo';
+const base=location.hash?'/api/view':'/api/view/'+encodeURIComponent(token);
+const video=$('video');let metadata=null,captionTrack=null,captionCues=[],nativeFullscreen=false,sequence=Math.floor(Math.random()*1000000000),lastProgress=0,refreshAt=0,loading=false;
+const clock=seconds=>{const value=Number.isFinite(seconds)?Math.max(0,seconds):0;return `${Math.floor(value/60).toString().padStart(2,'0')}:${Math.floor(value%60).toString().padStart(2,'0')}`;};
+async function api(path='',data){
+  if(path)throw new Error('Demonstração local; nenhuma informação enviada.');
+  return {title:'Ajustes para o seu próximo treino',student:'Ana Oliveira · fictícia',professional:'Rafael Costa · fictício',message:'Observe a posição dos pés e o ritmo da descida. Faça uma pausa entre as séries.',duration:7.84,expires:0,demo:true,captions:{"language": "pt", "cues": [{"start": 0.0, "end": 6.02, "text": "Olá Ana, neste vídeo vamos ajustar o agachamento, mantenha os pés firmes no chão e"}, {"start": 6.02, "end": 7.08, "text": "faça o movimento"}, {"start": 7.08, "end": 7.84, "text": "de vagar."}]},media_url:'./demo.mp4',cover_url:'./demo.jpg'};
+}
+function updateCaptions(captions){
+  const selector=$('captions'),status=$('captions-status');
+  captionCues=Array.isArray(captions?.cues)?captions.cues.slice(0,6000).filter(cue=>cue&&Number.isFinite(cue.start)&&Number.isFinite(cue.end)&&cue.start>=0&&cue.end>cue.start&&typeof cue.text==='string'&&cue.text.length<=1000):[];
+  if(!captionCues.length){selector.hidden=true;$('caption-control').hidden=true;status.hidden=false;status.textContent='Legendas indisponíveis para este vídeo.';if(captionTrack)captionTrack.mode='disabled';renderCaption();return;}
+  if(!captionTrack)captionTrack=video.addTextTrack('captions','Português','pt');
+  captionTrack.mode='hidden';
+  while(captionTrack.cues.length)captionTrack.removeCue(captionTrack.cues[0]);
+  for(const cue of captionCues){const text=cue.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');captionTrack.addCue(new VTTCue(cue.start,cue.end,text));}
+  captionTrack.mode=selector.value==='off'?'disabled':nativeFullscreen?'showing':'hidden';
+  $('caption-overlay').dataset.theme=selector.value==='off'?'black':selector.value;
+  selector.hidden=false;$('caption-control').hidden=false;status.hidden=true;status.textContent='';
+  renderCaption();
+}
+function renderCaption(){
+  const cue=$('captions').value==='off'?null:captionCues.find(item=>video.currentTime>=item.start&&video.currentTime<item.end);
+  $('caption-text').textContent=cue?.text||'';$('caption-overlay').hidden=!cue;
+}
+$('captions').addEventListener('change',()=>{
+  if(captionTrack)captionTrack.mode=$('captions').value==='off'?'disabled':nativeFullscreen?'showing':'hidden';
+  $('caption-overlay').dataset.theme=$('captions').value==='off'?'black':$('captions').value;
+  renderCaption();
+});
+function gate(title,message,unlock=false,retry=false){
+  video.pause();video.removeAttribute('src');video.load();$('content').hidden=true;$('gate').hidden=false;$('gate-title').textContent=title;$('gate-message').textContent=message;$('unlock').hidden=!unlock;$('retry-page').hidden=!retry;
+}
+async function load({position=0,resume=false}={}){
+  if(loading)return;loading=true;$('retry-video').disabled=true;$('retry-page').disabled=true;
+  try{
+    if(!token){gate('Link incompleto','Abra o link completo enviado pelo profissional para assistir ao vídeo.');return;}
+    metadata=await api();
+    document.title=(metadata.title||'Seu vídeo')+' · N² Squad Studio';
+    for(const key of ['title','student','professional','message'])$(key).textContent=metadata[key]||'';
+    $('demo').hidden=!metadata.demo;$('initials').textContent=(metadata.professional||'N²').trim().split(/\s+/).slice(0,2).map(n=>n[0]).join('');
+    $('duration').textContent=clock(metadata.duration);
+    updateCaptions(metadata.captions);
+    $('expiry').textContent=metadata.expires?'Disponível até '+new Date(metadata.expires*1000).toLocaleDateString('pt-BR'):'';
+    $('gate').hidden=true;$('content').hidden=false;$('player-error').hidden=true;
+    video.onloadedmetadata=()=>{
+      if(position>0)video.currentTime=Math.min(position,Number.isFinite(video.duration)?video.duration:position);
+      video.playbackRate=Number($('speed').value);
+      renderCaption();
+      if(resume)video.play().catch(()=>{});
+      video.onloadedmetadata=null;
+    };
+    video.poster=metadata.cover_url||base+'/cover';video.src=metadata.media_url||base+'/video';video.load();
+  }catch(error){
+    if(error.status===401)gate('Este vídeo tem senha','Informe a senha recebida para assistir.',true);
+    else if(error.status===410||error.status===404)gate('Link indisponível','Este vídeo foi removido ou o prazo de acesso terminou. Peça um novo link ao profissional.');
+    else gate('Não foi possível conectar','Confira sua conexão e tente novamente.',false,true);
+  }finally{loading=false;$('retry-video').disabled=false;$('retry-page').disabled=false;}
+}
+$('unlock').addEventListener('submit',async event=>{
+  event.preventDefault();$('unlock-button').disabled=true;
+  try{await api('/unlock',{password:$('password').value});$('password').value='';await load();}
+  catch(error){$('gate-message').textContent=error.status===401?'Senha incorreta. Tente novamente.':'Não foi possível abrir o vídeo. Tente novamente.';}
+  finally{$('unlock-button').disabled=false;}
+});
+$('retry-page').addEventListener('click',()=>load());
+$('speed').addEventListener('change',()=>video.playbackRate=Number($('speed').value));
+$('fullscreen').addEventListener('click',async()=>{
+  try{if($('video-wrap').requestFullscreen)await $('video-wrap').requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else throw new Error();}
+  catch{$('player-error').hidden=false;$('player-error-message').textContent='Use o botão de tela cheia nos controles do vídeo.';}
+});
+video.addEventListener('webkitbeginfullscreen',()=>{nativeFullscreen=true;if(captionTrack)captionTrack.mode=$('captions').value==='off'?'disabled':'showing';});
+video.addEventListener('webkitendfullscreen',()=>{nativeFullscreen=false;if(captionTrack)captionTrack.mode=$('captions').value==='off'?'disabled':'hidden';renderCaption();});
+for(const event of ['timeupdate','seeked'])video.addEventListener(event,renderCaption);
+document.addEventListener('fullscreenchange',()=>{nativeFullscreen=document.fullscreenElement===video;if(captionTrack)captionTrack.mode=$('captions').value==='off'?'disabled':nativeFullscreen?'showing':'hidden';renderCaption();});
+video.addEventListener('error',async()=>{
+  if(loading||!metadata)return;
+  if(metadata.media_url&&Date.now()-refreshAt>15000){refreshAt=Date.now();await load({position:video.currentTime||0,resume:!video.paused});return;}
+  $('player-error-message').textContent='Não foi possível carregar o vídeo.';$('player-error').hidden=false;
+});
+$('retry-video').addEventListener('click',()=>load({position:video.currentTime||0,resume:!video.paused}));
+async function track(kind){
+  if(!$('consent').checked||!metadata)return;
+  try{await api('/events',{consent:true,seq:sequence++,kind,at:Math.min(video.currentTime||0,metadata.duration)});$('tracking-status').textContent='Preferência aplicada a esta sessão.';}
+  catch{$('tracking-status').textContent='Não foi possível registrar a reprodução.';}
+}
+$('consent').addEventListener('change',()=>{$('tracking-status').textContent=$('consent').checked?'Registro permitido nesta sessão.':'Os próximos eventos não serão registrados.';});
+video.addEventListener('timeupdate',()=>{if(Date.now()-lastProgress>15000&&!video.paused&&!video.seeking&&document.visibilityState==='visible'){lastProgress=Date.now();track('progress');}});
+video.addEventListener('play',()=>track('play'));video.addEventListener('ended',()=>track('ended'));load();
+
+$('consent').disabled=true;
+</script></body></html>

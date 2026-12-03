@@ -1,0 +1,13 @@
+{
+  "selection": {
+    "provider": "vercel",
+    "ref": "SEU-PROJETO-SUPABASE",
+    "project": "ID-DO-SEU-PROJETO-VERCEL",
+    "origin": "https://SEU-STUDIO.vercel.app",
+    "team": "ID-DA-SUA-EQUIPE-VERCEL"
+  },
+  "name": "seu-studio",
+  "supabase_token": "PREENCHER-SOMENTE-NO-ARQUIVO-LOCAL-PRIVADO",
+  "host_token": "PREENCHER-SOMENTE-NO-ARQUIVO-LOCAL-PRIVADO",
+  "encryption_key": "GERAR-32-BYTES-ALEATORIOS-EM-HEX-LOCALMENTE"
+}

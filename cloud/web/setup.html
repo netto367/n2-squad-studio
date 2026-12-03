@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Configurar seu Studio · N²</title>
+  <link rel="stylesheet" href="/viewer.css">
+  <script src="/setup.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/setup" aria-label="N² Squad Studio">
+      <img src="/brand.png" alt="N²">
+      <span>N² SQUAD<small>SUA NUVEM, SUAS CONTAS</small></span>
+    </a>
+  </header>
+  <main>
+    <section class="gate" aria-labelledby="title">
+      <span class="eyebrow">CONFIGURAR ESTA INSTALAÇÃO</span>
+      <h1 id="title">Sua nuvem, seu projeto</h1>
+      <p>Esta instalação usa projetos próprios. Nenhum vídeo ou catálogo é compartilhado com outra pessoa.</p>
+      <p id="status" role="status" aria-live="polite">Preparando a configuração…</p>
+
+      <section id="authorization" hidden>
+        <h2>1. Autorize suas contas</h2>
+        <button id="supabase-auth" type="button">Conectar Supabase</button>
+        <label for="host-provider">Onde hospedar o Studio</label>
+        <select id="host-provider"><option value="vercel">Vercel</option><option value="netlify" disabled>Netlify · publicação indisponível</option></select>
+        <button id="host-auth" type="button">Conectar Vercel</button>
+        <p id="auth-status" role="status" aria-live="polite"></p>
+        <p id="registration-help" hidden>Esta integração ainda não está registrada. A configuração precisa ser concluída pelo responsável pelo Studio.</p>
+      </section>
+
+      <section id="resources-step" hidden>
+        <h2>2. Escolha seus projetos</h2>
+        <button id="load-projects" type="button">Listar meus projetos autorizados</button>
+        <label for="supabase-project">Projeto Supabase</label>
+        <select id="supabase-project"><option value="">Selecione um projeto</option></select>
+        <label for="host-project">Projeto de hospedagem</label>
+        <select id="host-project"><option value="">Selecione um projeto</option></select>
+        <p>Ainda não tem projetos? Crie um nas suas contas oficiais: <a href="https://supabase.com/dashboard/projects" target="_blank" rel="noopener noreferrer">Supabase</a> · <a href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer">Vercel</a>.</p>
+        <label for="origin">Domínio HTTPS deste projeto</label>
+        <input id="origin" type="url" inputmode="url" placeholder="https://seu-studio.vercel.app" autocomplete="url">
+        <p id="domain-hint">Selecione um projeto de hospedagem para conferir o domínio autorizado.</p>
+      </section>
+
+      <section id="prepare-step" hidden>
+        <h2>3. Reconecte ou prepare</h2>
+        <p id="review"></p>
+        <button id="recover" type="button">Conectar a instalação existente</button>
+        <button id="prepare" type="button">Preparar este projeto</button>
+        <p id="publish-review" hidden></p>
+        <label id="publish-consent-label" hidden><input id="publish-consent" type="checkbox"> Revisei o projeto e o domínio acima e autorizo publicar esta instalação.</label>
+        <div id="netlify-word-wrap" hidden>
+          <label for="netlify-word">Digite PUBLICAR para autorizar o envio pelo Netlify</label>
+          <input id="netlify-word" autocomplete="off">
+        </div>
+        <button id="publish" type="button" hidden disabled>Publicar esta instalação</button>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
