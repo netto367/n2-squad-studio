@@ -1,15 +1,15 @@
-# N² Squad Studio · Design system 1.0
+# N² Squad Studio · Design system 1.1
 
 A interface usa superfícies foscas e claras, com um acento bordô sólido. Biblioteca, alunos, gravador, player, configurações e nuvem compartilham `src/design.rs`. O player web usa os mesmos valores em `sharing/web/viewer.css`.
 
 | Token | Cor | Uso |
 |---|---|---|
-| BG | #FAFAFB | Conteúdo opaco |
-| PANEL | #F2F2F4 | Navegação e grupos |
+| BG | #FAFAFA | Conteúdo opaco |
+| PANEL | #F4F4F5 | Navegação e grupos |
 | CARD | #FFFFFF | Cartões, campos, janelas |
-| LINE | #DADADE | Divisores e contornos |
-| TEXT | #1D1D1F | Texto principal |
-| MUTED | #636368 | Texto secundário legível |
+| LINE | #E1E1E4 | Divisores e contornos |
+| TEXT | #1C1C1E | Texto principal |
+| MUTED | #65656C | Texto secundário legível |
 | ACCENT | #912B42 | Ação principal, seleção, foco |
 | ACCENT_SOFT | #F4E8EB | Fundo sólido da seleção |
 | HOVER | #E8E8EC | Resposta ao ponteiro |
@@ -28,3 +28,11 @@ A faixa de 244 pt é convertida de `contentView.bounds` para a superview. Autore
 Reduzir Transparência, Aumentar Contraste, screenshots de framebuffer, hierarquia incompatível ou `N2_DISABLE_GLASS=1` selecionam o token PANEL sólido. Isso é fallback e não comprova vidro. O teste AppKit verifica geometria/hierarquia, mas a aparência final do material depende da inspeção da janela pelo WindowServer; veja [validação 0.10.2](validation/VIDRO-RLS-HTTP.md).
 
 O screenshot antigo tinha alpha zero em toda a sidebar: o readback egui exportava pixels vazios que apareciam pretos no visualizador. Isso explica o artefato do framebuffer; a composição efetiva do WindowServer precisa de observação nativa separada. Não usar a prévia rasterizada de testes como captura de janela.
+
+## Revisão Unslop
+
+Direção: acompanhamento pessoal, com conteúdo claro e controles discretos. A gravação e o vídeo do aluno concentram a cor; a interface usa superfícies foscas, bordô sólido e a logo aprovada. A assinatura é a organização por aluno, presente na biblioteca e no destinatário do vídeo.
+
+A revisão aplica escala de 4 px, controles de 36 pt no desktop e 44 px na web, cartões brancos e navegação com seleção bordô clara. Títulos redundantes e legendas decorativas foram reduzidos. Na web, as orientações ficam ao lado do vídeo acima de 900 px e abaixo dele nas telas menores. Os estados de erro, senha, foco, consentimento e redução de movimento permanecem.
+
+Método de revisão: [Unslop, de Damir Sokolovsky](https://github.com/heydamir/unslop), CC BY 4.0. A marca e a logo N² existentes foram preservadas a pedido do proprietário.

@@ -85,11 +85,11 @@ impl Sharing {
                 let videos:Vec<_>=lib.recordings.iter().filter(|r|!r.sample&&!r.file.is_empty()).collect();
                 if videos.is_empty(){ui.label("Grave ou importe um vídeo para começar.");}
                 else {ui.label("Vídeo");ComboBox::from_id_salt("share-pick-offline").width(ui.available_width().min(480.)).selected_text(videos.iter().find(|r|r.id==self.selected).map(|r|r.title.as_str()).unwrap_or("Selecione um vídeo")).show_ui(ui,|ui|{for r in videos{if ui.selectable_label(self.selected==r.id,&r.title).clicked(){self.select(r);}}});}
-                ui.add_space(12.);if crate::button(ui,"Conectar nuvem",160.,true){self.wants_cloud=true;}
+                ui.add_space(12.);if crate::button(ui,"Ver sincronização",160.,true){self.wants_cloud=true;}
             });
             ui.add_space(16.);
         }
-        Frame::new().fill(crate::PANEL).stroke(Stroke::new(1.0_f32,crate::LINE)).corner_radius(10.).inner_margin(18.).show(ui,|ui|{
+        Frame::new().fill(crate::PANEL).stroke(Stroke::new(1.0_f32,crate::LINE)).corner_radius(12.).inner_margin(20.).show(ui,|ui|{
             ui.label(RichText::new("Prévia no seu Mac").strong());
             ui.label("Veja como o aluno recebe um vídeo. Esta prévia usa dados fictícios.");
         });

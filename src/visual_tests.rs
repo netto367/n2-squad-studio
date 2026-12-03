@@ -139,6 +139,6 @@ fn click(ctx:&Context,app:&mut Studio,pos:Pos2,button:PointerButton)->FullOutput
     assert_eq!(visible_text_rect(&output,"Novo vídeo").unwrap().min,header.min);
     assert_eq!(visible_text_rect(&output,"Fechar").unwrap().min,close.min);
     let nav=visible_text_rect(&output,"Biblioteca").unwrap();click(&ctx,&mut app,nav.center(),PointerButton::Primary);
-    assert!(!app.show_recorder);let output=frame(&ctx,&mut app,size,vec![]);assert!(visible_text_rect(&output,"Novo vídeo").is_none());
+    assert!(!app.show_recorder);let output=frame(&ctx,&mut app,size,vec![]);assert!(visible_text_rect(&output,"Fechar").is_none());
     let _=std::fs::remove_dir_all(root);
 }

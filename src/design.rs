@@ -1,11 +1,11 @@
 use egui::*;
 // The palette is shared by every screen. See DESIGN-SYSTEM.md.
-pub const BG: Color32 = Color32::from_rgb(250, 250, 251);
-pub const PANEL: Color32 = Color32::from_rgb(242, 242, 244);
+pub const BG: Color32 = Color32::from_rgb(250, 250, 250);
+pub const PANEL: Color32 = Color32::from_rgb(244, 244, 245);
 pub const CARD: Color32 = Color32::WHITE;
-pub const LINE: Color32 = Color32::from_rgb(218, 218, 222);
-pub const TEXT: Color32 = Color32::from_rgb(29, 29, 31);
-pub const MUTED: Color32 = Color32::from_rgb(99, 99, 104);
+pub const LINE: Color32 = Color32::from_rgb(225, 225, 228);
+pub const TEXT: Color32 = Color32::from_rgb(28, 28, 30);
+pub const MUTED: Color32 = Color32::from_rgb(101, 101, 108);
 pub const ACCENT: Color32 = Color32::from_rgb(145, 43, 66);
 pub const ACCENT_SOFT: Color32 = Color32::from_rgb(244, 232, 235);
 pub const HOVER: Color32 = Color32::from_rgb(232, 232, 236);
@@ -45,14 +45,14 @@ pub fn setup(ctx:&Context) {
     s.visuals.widgets.inactive.fg_stroke.color=super::TEXT;
     s.visuals.selection.bg_fill=ACCENT_SOFT;
     s.visuals.selection.stroke=Stroke::new(1.0_f32,super::PURPLE);
-    for w in [&mut s.visuals.widgets.inactive,&mut s.visuals.widgets.hovered,&mut s.visuals.widgets.active] {w.corner_radius=6.into();}
+    for w in [&mut s.visuals.widgets.inactive,&mut s.visuals.widgets.hovered,&mut s.visuals.widgets.active] {w.corner_radius=8.into();}
     s.visuals.widgets.hovered.fg_stroke.color=TEXT;
     s.visuals.widgets.active.fg_stroke.color=TEXT;
     s.visuals.widgets.noninteractive.fg_stroke.color=DISABLED;
     s.visuals.window_shadow=egui::epaint::Shadow::NONE;
     s.visuals.popup_shadow=egui::epaint::Shadow::NONE;
-    s.spacing.item_spacing=vec2(SPACE,SPACE);s.spacing.button_padding=vec2(12.,8.);s.spacing.interact_size.y=32.;
-    for (t,size) in [(TextStyle::Body,13.),(TextStyle::Button,13.),(TextStyle::Small,11.),(TextStyle::Heading,23.)] {s.text_styles.insert(t,FontId::proportional(size));}
+    s.spacing.item_spacing=vec2(SPACE,SPACE);s.spacing.button_padding=vec2(12.,8.);s.spacing.interact_size.y=36.;s.spacing.text_edit_width=280.;s.visuals.window_corner_radius=12.into();
+    for (t,size) in [(TextStyle::Body,13.),(TextStyle::Button,13.),(TextStyle::Small,11.),(TextStyle::Heading,24.)] {s.text_styles.insert(t,FontId::proportional(size));}
     ctx.set_theme(Theme::Light);ctx.set_style(s);
 }
 pub fn material(cc:&eframe::CreationContext<'_>)->bool {
@@ -80,7 +80,7 @@ pub fn icon(p:&Painter,c:Pos2,kind:usize,color:Color32) {
 pub fn nav(ui:&mut Ui,label:&str,kind:usize,selected:bool)->Response {
     let (r,response)=ui.allocate_exact_size(vec2(ui.available_width(),36.),Sense::click());
     let focused=response.has_focus();let hovered=response.hovered();
-    if selected||hovered||focused {ui.painter().rect_filled(r,7.,if selected{Color32::from_black_alpha(17)}else{Color32::from_black_alpha(9)});}
+    if selected||hovered||focused {ui.painter().rect_filled(r,7.,if selected{ACCENT_SOFT}else{Color32::from_black_alpha(7)});}
     if focused {ui.painter().rect_stroke(r,7.,Stroke::new(1.3_f32,super::PURPLE),StrokeKind::Inside);}
     icon(ui.painter(),pos2(r.left()+18.,r.center().y),kind,if selected{super::PURPLE}else{super::MUTED});
     let mut job=egui::text::LayoutJob::simple_singleline(label.into(),FontId::proportional(13.),super::TEXT);

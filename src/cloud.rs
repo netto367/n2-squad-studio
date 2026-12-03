@@ -101,7 +101,7 @@ impl CloudUI {
         else if !self.running&&self.sync_due&&!self.sync_attempted{self.sync_due=false;self.sync_attempted=true;self.sync.start(signature);self.start(json!({"action":"sync","installation":self.config.installation,"catalog":self.sync_catalog.clone()}),root,ctx);}
     }
     pub fn ui(&mut self,ui:&mut Ui,ctx:&Context,root:&Path,_lib:&Library,_settings:&Settings){
-        Frame::new().fill(crate::CARD).stroke(Stroke::new(1.0_f32,crate::LINE)).corner_radius(10.).inner_margin(18.).show(ui,|ui|{
+        Frame::new().fill(crate::CARD).stroke(Stroke::new(1.0_f32,crate::LINE)).corner_radius(12.).inner_margin(20.).show(ui,|ui|{
             ui.set_width(ui.available_width());
             ui.horizontal(|ui|{ui.label(RichText::new("Sincronização").size(16.).strong());crate::pill(ui,if self.config.available(){"Conectada"}else{"Não configurada"},crate::MUTED);});
             ui.add_space(10.);
