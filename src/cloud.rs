@@ -117,7 +117,7 @@ impl CloudUI {
             if let Some(text)=self.result["detail"].as_str(){
                 let state=self.result["state"].as_str().unwrap_or("");
                 let friendly=match state{"login_pending"=>"Aguardando autorização no navegador…","authorized"=>"Autorização concluída; verificando a conexão…","verified"=>"Conexão verificada; sincronizando metadados…","synced"=>"Conexão e sincronização concluídas.","working"=>"Aguarde…",_=>""};
-                if !friendly.is_empty(){ui.label(friendly);}else if !text.is_empty(){ui.label("Não foi possível concluir. Confira a ajuda abaixo.");}
+                if !friendly.is_empty(){ui.label(friendly);}else if !text.is_empty(){ui.label(text);}
             }
             if self.error.is_some(){ui.colored_label(crate::PURPLE,"As preferências de nuvem precisam de revisão.");}
         });

@@ -94,6 +94,8 @@ with tempfile.TemporaryDirectory(prefix='n2-studio-package-') as directory:
     # Keep tests/build scripts out of the bundle, but never omit the adapter.
     for script in ['client.py', 'server.py']:
         shutil.copyfile(root / 'sharing' / script, contents / 'Resources/sharing' / script)
+    shutil.copyfile(root / 'tools/transcribe.py', contents / 'Resources/transcribe.py')
+    shutil.copyfile(root / 'docs/LEGENDAS.md', contents / 'Resources/LEGENDAS.md')
     cloud_helpers = sorted((root / 'target/debug/build').glob('n2-studio/*/out/n2-cloud'), key=lambda p:p.stat().st_mtime_ns)
     if not cloud_helpers or cloud_helpers[-1].stat().st_mtime_ns < (root / 'native/CloudBridge.swift').stat().st_mtime_ns:
         raise RuntimeError('Helper de nuvem desatualizado. Recompile antes de empacotar.')
@@ -132,6 +134,8 @@ with tempfile.TemporaryDirectory(prefix='n2-studio-package-') as directory:
     with zipfile.ZipFile(archive) as package:
         if package.testzip() is not None:
             raise RuntimeError('O arquivo ZIP falhou na verificação de integridade.')
+        if package.read(f'{staged.name}/Contents/Resources/transcribe.py') != (root / 'tools/transcribe.py').read_bytes():
+            raise RuntimeError('Transcritor ausente ou desatualizado no pacote.')
         for script in ['client.py', 'server.py']:
             if package.read(f'{staged.name}/Contents/Resources/sharing/{script}') != (root / 'sharing' / script).read_bytes():
                 raise RuntimeError(f'Adapter ausente ou desatualizado no ZIP: {script}')

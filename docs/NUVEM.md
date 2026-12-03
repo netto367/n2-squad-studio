@@ -22,4 +22,6 @@ Esse processo ainda exige configuração técnica; a distribuição pública nã
 
 O app salva o original no disco. Compartilhar envia uma cópia H.264/AAC e uma capa para um bucket privado; o link só é liberado após confirmação. A página obtém URLs temporárias de mídia. Revogação e expiração são conferidas no servidor. Bytes já baixados pelo destinatário não podem ser recolhidos.
 
+No fluxo de compartilhamento pela internet, legendas são geradas no Mac com Whisper.cpp antes do envio. O áudio do vídeo não é enviado a um serviço de transcrição; o backend recebe os dados das legendas junto do compartilhamento normal, sob o acesso privado do proprietário. Veja [LEGENDAS.md](LEGENDAS.md) para configuração, cache e limites. O fluxo legado de compartilhamento local em Python ainda não inclui legendas.
+
 Excluir um arquivo local não exclui sua cópia remota nem revoga o link. Os limites e custos dependem dos recursos contratados pelo dono. Os testes locais simulam OAuth e APIs de gerenciamento; eles não comprovam a configuração de uma conta real.

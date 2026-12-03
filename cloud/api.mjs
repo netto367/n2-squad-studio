@@ -108,9 +108,19 @@ export function createAPI(env,dependencies={}) {
       }
       if(path==='/api/catalog'){
         const user=await auth();
-        if(method==='GET')return respond({snapshots:await store.table('snapshots','?owner_id=eq.'+user.id,{token:bearer}),recordings:await store.table('recordings','?owner_id=eq.'+user.id,{token:bearer})});
-        const b=await data();requireValue(typeof b.id==='string'&&b.id.length<=100&&JSON.stringify(b.data).length<=800000,'Catálogo muito grande.');
+        if(method==='GET')return respond({snapshots:(await store.table('snapshots','?owner_id=eq.'+user.id,{token:bearer})).filter(x=>typeof x.id!=='string'||!x.id.startsWith('captions:')),recordings:await store.table('recordings','?owner_id=eq.'+user.id,{token:bearer})});
+        const b=await data();requireValue(typeof b.id==='string'&&b.id.length<=100&&!b.id.startsWith('captions:')&&JSON.stringify(b.data).length<=800000,'Catálogo muito grande.');
         await store.table('snapshots','?on_conflict=owner_id,id',{token:bearer,method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:{owner_id:user.id,id:b.id,data:b.data,updated_at:new Date().toISOString()}});return respond({saved:true});
+      }
+      const captionsRoute=/^\/api\/recordings\/([a-f0-9-]+)\/captions$/.exec(path);
+      if(captionsRoute&&method==='POST'){
+        const user=await auth(),id=captionsRoute[1];requireValue(uuid(id),'Vídeo inválido.');
+        const records=await store.table('recordings',`?owner_id=eq.${user.id}&id=eq.${id}`,{token:bearer}),recording=records?.[0];requireValue(recording?.state==='ready','Vídeo indisponível.',404);
+        const b=await data();requireValue(b.language==='pt'&&Array.isArray(b.cues)&&b.cues.length<=6000,'Legendas inválidas.');
+        let previousEnd=0;
+        for(const cue of b.cues){requireValue(cue&&Number.isFinite(cue.start)&&Number.isFinite(cue.end)&&cue.start>=previousEnd&&cue.end>cue.start&&cue.end<=recording.duration+.1&&typeof cue.text==='string'&&cue.text.length>=1&&cue.text.length<=1000,'Legendas inválidas.');previousEnd=cue.end;}
+        await store.table('snapshots','?on_conflict=owner_id,id',{token:bearer,method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:{owner_id:user.id,id:'captions:'+id,data:{language:'pt',cues:b.cues},updated_at:new Date().toISOString()}});
+        return respond({saved:true});
       }
       if(path==='/api/uploads'&&method==='POST'){
         const user=await auth(),b=await data();
@@ -181,8 +191,9 @@ export function createAPI(env,dependencies={}) {
         }
         requireValue(path==='/api/view'&&method==='GET','Rota indisponível.',404);
         const expires=Math.max(1,Math.min(60,Math.floor((Date.parse(s.expires_at)-Date.now())/1000)));
-        const [media_url,cover_url,comments]=await Promise.all([store.sign(r.object_path,expires),store.sign(r.cover_path,expires),store.table('comments','?share_hash=eq.'+h+'&select=author,text,at&order=created_at&limit=200',{admin:true})]);
-        return respond({title:r.title,message:r.message,professional:r.professional,student:r.student,duration:r.duration,expires:Date.parse(s.expires_at)/1000,comments,media_url,cover_url,media_ttl:expires,demo:false},200,extra);
+        const [media_url,cover_url,comments,savedCaptions]=await Promise.all([store.sign(r.object_path,expires),store.sign(r.cover_path,expires),store.table('comments','?share_hash=eq.'+h+'&select=author,text,at&order=created_at&limit=200',{admin:true}),store.table('snapshots',`?owner_id=eq.${s.owner_id}&id=eq.${enc('captions:'+s.recording_id)}`,{admin:true})]);
+        const saved=savedCaptions?.[0]?.data;
+        return respond({title:r.title,message:r.message,professional:r.professional,student:r.student,duration:r.duration,expires:Date.parse(s.expires_at)/1000,comments,captions:saved?.language==='pt'&&Array.isArray(saved.cues)?{language:'pt',cues:saved.cues}:null,media_url,cover_url,media_ttl:expires,demo:false},200,extra);
       }
       return respond({error:'Rota indisponível.'},404);
     }catch(error){return respond({error:error instanceof PlatformError?error.message:'Não foi possível concluir. Seus dados locais foram preservados.'},error.status||500);}

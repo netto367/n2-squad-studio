@@ -21,6 +21,7 @@ O aplicativo desktop é para Mac Apple Silicon/macOS 15+. Hospede apenas o backe
 - Player na própria janela, com pausa, posição e velocidade.
 - Biblioteca por aluno e pasta; favoritos, mostrar no Finder e exclusão para a Lixeira.
 - Reconciliação de vídeos removidos pelo Finder quando a pasta continua acessível.
+- Legendas opcionais para vídeos compartilhados pela internet, ativadas por padrão e transcritas localmente. Veja [legendas](docs/LEGENDAS.md) para instalar e conhecer os limites.
 
 Vídeos são gravados em `~/Movies/N2 Studio/<aluno>/<pasta>/`. Editar gera outra versão e preserva o original. Excluir localmente não revoga links publicados.
 

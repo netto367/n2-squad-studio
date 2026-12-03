@@ -260,11 +260,15 @@ final class Cloud {
         var job:Object
         let sourceAttributes=try FileManager.default.attributesOfItem(atPath:local)
         let fingerprint=String((sourceAttributes[.size] as? NSNumber)?.int64Value ?? 0)+":"+String((sourceAttributes[.modificationDate] as? Date)?.timeIntervalSince1970 ?? 0)
-        if FileManager.default.fileExists(atPath:jobURL.path){job=try read(jobURL);guard job["source"] as? String==local,job["fingerprint"] as? String==fingerprint else{throw Failure("O arquivo desta gravação mudou. Inicie um novo compartilhamento.")}}
+        let sourceHash=try localFileHash(URL(fileURLWithPath:local))
+        if FileManager.default.fileExists(atPath:jobURL.path){job=try read(jobURL);if let prior=job["source_hash"] as? String,prior != sourceHash{throw Failure("O conteúdo do vídeo mudou. Inicie um novo compartilhamento.")};guard job["source"] as? String==local,job["fingerprint"] as? String==fingerprint else{throw Failure("O arquivo desta gravação mudou. Inicie um novo compartilhamento.")}}
         else{job=["id":UUID().uuidString.lowercased(),"source":local,"fingerprint":fingerprint,"protected":!(data["password"] as? String ?? "").isEmpty,"state":"preparing"];try write(job,to:jobURL)}
+        job["source_hash"]=sourceHash;try write(job,to:jobURL)
+        emit(["state":"transcribing","detail":"Gerando legendas em português neste Mac…"])
+        let captions=try localCaptions(local,directory.appendingPathComponent("captions.json"))
         if job["state"] as? String=="ready",let url=job["url"] as? String{
             let status=try await request("api/shares/status","POST",["hash":job["hash"] as? String ?? ""])
-            if status["state"] as? String=="ready"{emit(["state":"ready","url":url,"hash":job["hash"] as? String ?? "","detail":"Link HTTPS recuperado e validade confirmada."]);return}
+            if status["state"] as? String=="ready"{_ = try await request("api/recordings/\(job["id"] as! String)/captions","POST",captions);emit(["state":"ready","url":url,"hash":job["hash"] as? String ?? "","detail":"Link HTTPS recuperado e validade confirmada."]);return}
             job["state"]="uploaded";job.removeValue(forKey:"share_key");job.removeValue(forKey:"url");job.removeValue(forKey:"hash");try write(job,to:jobURL)
         }
         if job["protected"] as? Bool==true&&(data["password"] as? String ?? "").isEmpty{throw Failure("Informe novamente a senha escolhida para retomar este envio protegido.")}
@@ -282,13 +286,30 @@ final class Cloud {
         }
         emit(["state":"confirming","detail":"Confirmando arquivo e capa no armazenamento privado…"])
         let confirmed=try await request("api/uploads/\(jid)/confirm","POST",[:]);guard confirmed["ready"] as? Bool==true else{throw Failure("O armazenamento ainda não confirmou os arquivos. Tente retomar.")}
+        _ = try await request("api/recordings/\(jid)/captions","POST",captions)
         if job["share_key"] == nil {job["share_key"]=random();try write(job,to:jobURL)}
         let shared=try await request("api/uploads/\(jid)/share","POST",["password":data["password"] as? String ?? "","days":data["days"] as? Int ?? 7,"idempotency":job["share_key"] as? String ?? ""]);guard let link=shared["url"] as? String,let u=URL(string:link),sameOrigin(u,base),u.scheme=="https"else{throw Failure("Link inválido; nenhum link foi copiado.")}
         job["state"]="ready";job["url"]=link;job["hash"]=shared["hash"];try write(job,to:jobURL)
         try vault.remove("tus:"+key+":"+jid);try vault.remove("tus:"+key+":"+jid+":cover")
-        emit(["state":"ready","url":link,"hash":shared["hash"] as? String ?? "","detail":"Arquivo e capa confirmados. Link HTTPS pronto para copiar. O original continua no Mac."])
+        emit(["state":"ready","url":link,"hash":shared["hash"] as? String ?? "","detail":"Vídeo e legendas confirmados. Link pronto para copiar. O original continua no Mac."])
     }
 }
+func localFileHash(_ file:URL)throws->String {
+    let handle=try FileHandle(forReadingFrom:file);defer{try? handle.close()};var value=SHA256()
+    while let chunk=try handle.read(upToCount:1024*1024),!chunk.isEmpty{value.update(data:chunk)}
+    return value.finalize().map{String(format:"%02x",$0)}.joined()
+}
+func localCaptions(_ source:String,_ output:URL)throws->Object {
+    let bundled=URL(fileURLWithPath:CommandLine.arguments[0]).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Resources/transcribe.py")
+    let script=FileManager.default.fileExists(atPath:bundled.path) ? bundled : URL(fileURLWithPath:FileManager.default.currentDirectoryPath).appendingPathComponent("tools/transcribe.py")
+    guard FileManager.default.fileExists(atPath:script.path)else{throw Failure("Transcritor local ausente. Atualize o aplicativo.")}
+    let task=Process();task.executableURL=URL(fileURLWithPath:"/usr/bin/python3");task.arguments=[script.path,"--input",source,"--output",output.path];task.standardOutput=FileHandle.nullDevice;task.standardError=FileHandle.nullDevice
+    try task.run();task.waitUntilExit()
+    guard task.terminationStatus==0 else{throw Failure("Não foi possível transcrever no Mac. Instale whisper-cpp e ffmpeg e execute tools/setup-transcription.py conforme docs/LEGENDAS.md. O original e o envio foram preservados para tentar novamente.")}
+    let value=try read(output);guard value["language"] as? String=="pt",value["cues"] is [Object]else{throw Failure("Legendas locais inválidas.")}
+    return ["language":"pt","cues":value["cues"] ?? []]
+}
+
 @main struct Bridge {
     static func main()async {
         do{
